@@ -184,9 +184,9 @@ export const profileData: Record<Locale, ProfileContent> = {
       title:
         "IT Voice Communications Engineer | Avaya & Contact Center Specialist",
       subtitle:
-        "Enterprise Telephony (CM, SM, AEP, CMS, NICE) • Multi-Carrier SIP & E1 • RHEL Linux & Microsoft SQL Server",
+        "Enterprise Telephony (CM, SM, AEP, CMS, NICE) • Oracle SBC & Multi-Carrier SIP • RHEL Linux, Tomcat & SQL Server",
       summary:
-        "Hands-on engineer with 23+ years of experience in mission-critical enterprise telephony and 24/7 Contact Center operations. Currently at Foundever supporting LATAM and North America operations in English, seeking a permanent role (on-site/hybrid in NRW or remote in Germany) starting April/May 2027.",
+        "Hands-on engineer with 23+ years of experience in mission-critical enterprise telephony and 24/7 Contact Center operations. Currently at Foundever supporting LATAM and North America in English as primary technical lead for P1/P2 voice incidents, IVR modernization, and infrastructure security. Seeking a permanent role (on-site/hybrid in NRW or remote in Germany) starting April/May 2027.",
       downloadCv: "Download CV (PDF)",
       linkedin: "LinkedIn",
       emailMe: "Email Me",
@@ -234,6 +234,7 @@ export const profileData: Record<Locale, ProfileContent> = {
               "System Manager (SMGR)",
               "Experience Portal (AAEP / AEP)",
               "Orchestration Designer (IVR)",
+              "UUI / CTI Bar Integration",
               "CMS",
               "AES",
               "G450 Media Gateways",
@@ -243,6 +244,7 @@ export const profileData: Record<Locale, ProfileContent> = {
           {
             title: "Voice, Trunks & Recording",
             items: [
+              "Oracle SBC (SIP Troubleshooting & Log Analysis)",
               "Multi-Carrier SIP Trunking",
               "E1 ISDN / R2",
               "VoIP Troubleshooting (Wireshark)",
@@ -255,6 +257,8 @@ export const profileData: Record<Locale, ProfileContent> = {
             title: "Systems, Data & Scripting",
             items: [
               "Red Hat Enterprise Linux (RHEL)",
+              "Apache Tomcat (AEP / RHEL)",
+              "Vulnerability Remediation & Security Patching",
               "Microsoft SQL Server (Admin & Relational Modeling)",
               "Basic Java",
               "Bash Operational Scripting",
@@ -264,8 +268,10 @@ export const profileData: Record<Locale, ProfileContent> = {
           {
             title: "Operations & Delivery",
             items: [
+              "P1/P2 Incident Leadership & RCA/AIR",
               "2nd / 3rd-Level Support",
               "High-Availability 24/7 Operations",
+              "Technical Mentoring & Runbooks",
               "Carrier Escalation",
               "Telephony Virtualization",
               "Vendor & Project Coordination",
@@ -279,6 +285,14 @@ export const profileData: Record<Locale, ProfileContent> = {
         subtitle:
           "High-stakes delivery focused on business continuity, infrastructure consolidation, and operational visibility.",
         items: [
+          {
+            title: "IVR Modernization, CTI/UUI & AI-Ready CSAT Pipeline",
+            company: "Foundever",
+            impact: "IVR & AI Automation",
+            summary:
+              "Migrated legacy Vector-based IVRs to Avaya Experience Portal for major healthcare, insurance, and consumer goods clients, adding UUI/CTI Bar integration, end-to-end self-service registration (zero agent interaction), SQL call-journey tracking, and automated Linux/Python audio transfers feeding AI customer feedback analysis.",
+            tags: ["Avaya AEP", "UUI / CTI", "Python / Linux", "SQL Server"],
+          },
           {
             title: "1,100-Agent Work@Home Transition",
             company: "Foundever",
@@ -329,11 +343,12 @@ export const profileData: Record<Locale, ProfileContent> = {
               period: "Jan 2021 – Present",
               location: "São Paulo, Brazil (LATAM & North America)",
               bullets: [
-                "Provide 24/7 L2/L3 engineering support across Avaya Communication Manager (CM), Session Manager (SM), System Manager (SMGR), Experience Portal (AAEP/AEP), CMS, AES, and G450 Media Gateways.",
-                "Manage and troubleshoot multi-carrier SIP Trunking and E1 ISDN/R2 circuits, leading root-cause diagnostics and carrier escalation during critical incidents.",
-                "Develop and maintain IVR applications in Avaya Orchestration Designer alongside RHEL Linux servers and NICE Engage voice recording environments.",
-                "Lead critical incident and change-management calls in English with global operations and engineering teams across LATAM and North America.",
-                "Administer Microsoft SQL Server relational databases and maintain operational scripts in Bash, Python, and basic Java for monitoring and reporting.",
+                "P1/P2 Incident Leadership & RCA: Serve as primary English-speaking technical lead for critical P1/P2 voice incidents across LATAM and North America, resolving carrier outages, routing errors, NICE Engage recording failures, and post-patch Linux/Tomcat disruptions, while authoring Root Cause Analysis (RCA) and After Incident Reports (AIR).",
+                "IVR Modernization & CTI/UUI Integration: Migrated legacy Vector-based call flows to Avaya Experience Portal (Orchestration Designer) for major healthcare, insurance, and consumer goods clients, implementing UUI data injection for agent CTI Bar integration, end-to-end self-service registration (zero agent interaction), and SQL Server call-journey tracking.",
+                "CSAT & Voice-to-AI Automation: Built post-call CSAT IVR flows storing survey metrics in SQL Server and capturing open-ended customer voice feedback on Linux, paired with Python automation scripts transferring audio files to downstream servers for AI-based speech analysis.",
+                "Oracle SBC & SIP Engineering: Execute end-to-end SIP troubleshooting and log analysis across Oracle SBC and Avaya Session Manager, isolating carrier vs. internal voice issues, driving public carrier escalations, and provisioning new SIP trunks in Session Manager.",
+                "RHEL Linux, Apache Tomcat & Security Patching: Maintain Red Hat Enterprise Linux (RHEL) and Apache Tomcat application servers supporting Avaya Experience Portal, partnering with Information Security teams to research vendor advisories and apply vulnerability remediations and security patches.",
+                "Technical Mentoring & Documentation: Mentor junior/peer telecom analysts in Avaya CM, Session Manager, and NICE Engage troubleshooting while maintaining client architecture documentation and operational runbooks.",
               ],
             },
             {
@@ -505,9 +520,9 @@ export const profileData: Record<Locale, ProfileContent> = {
       title:
         "IT Voice Communications Engineer | Spezialist für Avaya & Contact Center",
       subtitle:
-        "Enterprise-Telefonie (CM, SM, AEP, CMS, NICE) • Multi-Carrier SIP & E1 • RHEL Linux & Microsoft SQL Server",
+        "Enterprise-Telefonie (CM, SM, AEP, CMS, NICE) • Oracle SBC & Multi-Carrier-SIP • RHEL Linux, Tomcat & SQL Server",
       summary:
-        "Praxisorientierter Ingenieur mit über 23 Jahren Erfahrung in geschäftskritischer Enterprise-Telefonie und im 24/7-Contact-Center-Betrieb. Derzeit bei Foundever im englischsprachigen L2/L3-Support für LATAM und Nordamerika tätig – auf der Suche nach einer unbefristeten Festanstellung (vor Ort/hybrid in NRW oder remote deutschlandweit) ab April/Mai 2027.",
+        "Praxisorientierter Ingenieur mit über 23 Jahren Erfahrung in geschäftskritischer Enterprise-Telefonie und 24/7-Contact-Center-Umgebungen. Derzeit bei Foundever im englischsprachigen Betrieb für LATAM und Nordamerika als technischer Hauptansprechpartner für P1/P2-Incidents, IVR-Modernisierung und Systemsicherheit. Suche eine Festanstellung (Vor-Ort/Hybrid in NRW oder Remote in Deutschland) ab April/Mai 2027.",
       downloadCv: "Lebenslauf (PDF)",
       linkedin: "LinkedIn",
       emailMe: "E-Mail senden",
@@ -555,6 +570,7 @@ export const profileData: Record<Locale, ProfileContent> = {
               "System Manager (SMGR)",
               "Experience Portal (AAEP / AEP)",
               "Orchestration Designer (IVR)",
+              "UUI / CTI-Bar-Integration",
               "CMS",
               "AES",
               "G450 Media Gateways",
@@ -564,6 +580,7 @@ export const profileData: Record<Locale, ProfileContent> = {
           {
             title: "Sprache, Trunks & Aufzeichnung",
             items: [
+              "Oracle SBC (SIP-Troubleshooting & Log-Analyse)",
               "Multi-Carrier SIP Trunking",
               "E1 ISDN / R2",
               "VoIP-Fehleranalyse (Wireshark)",
@@ -576,6 +593,8 @@ export const profileData: Record<Locale, ProfileContent> = {
             title: "Systeme, Daten & Scripting",
             items: [
               "Red Hat Enterprise Linux (RHEL)",
+              "Apache Tomcat (AEP / RHEL)",
+              "Schwachstellenbehebung & Security-Patching",
               "Microsoft SQL Server (Admin & Relationale Modellierung)",
               "Grundlagen Java",
               "Operatives Bash-Scripting",
@@ -585,8 +604,10 @@ export const profileData: Record<Locale, ProfileContent> = {
           {
             title: "Betrieb & Delivery",
             items: [
+              "P1/P2-Incident-Leitung & RCA/AIR",
               "2nd- / 3rd-Level-Support",
               "Hochverfügbarer 24/7-Betrieb",
+              "Technisches Mentoring & Runbooks",
               "Carrier-Eskalation",
               "Telefonie-Virtualisierung",
               "Dienstleister- & Projektkoordination",
@@ -600,6 +621,14 @@ export const profileData: Record<Locale, ProfileContent> = {
         subtitle:
           "Verantwortungsvolle Umsetzung mit Fokus auf Betriebskontinuität, Infrastrukturkonsolidierung und Transparenz.",
         items: [
+          {
+            title: "IVR-Modernisierung, CTI/UUI & KI-gestützte CSAT-Pipeline",
+            company: "Foundever",
+            impact: "IVR & KI-Automatisierung",
+            summary:
+              "Migration von Legacy-Vektor-IVRs auf Avaya Experience Portal für große Kunden aus Gesundheitswesen, Versicherung und Konsumgütern — inkl. UUI/CTI-Bar-Integration, vollständigem Self-Service (ohne Agenteninteraktion), SQL-Call-Tracking sowie automatisiertem Linux/Python-Audiotransfer für KI-basierte Feedback-Analyse.",
+            tags: ["Avaya AEP", "UUI / CTI", "Python / Linux", "SQL Server"],
+          },
           {
             title: "Work@Home-Migration für 1.100 Agents",
             company: "Foundever",
@@ -650,11 +679,12 @@ export const profileData: Record<Locale, ProfileContent> = {
               period: "Jan 2021 – Heute",
               location: "São Paulo, Brasilien (LATAM & Nordamerika)",
               bullets: [
-                "24/7-L2/L3-Support für Avaya Communication Manager (CM), Session Manager (SM), System Manager (SMGR), Experience Portal (AAEP/AEP), CMS, AES und G450 Media Gateways.",
-                "Betrieb und Störungsanalyse von Multi-Carrier-SIP-Trunks und E1-ISDN/R2-Leitungen inklusive Root-Cause-Analyse und Carrier-Eskalation.",
-                "Entwicklung und Wartung von IVR-Anwendungen im Avaya Orchestration Designer sowie Administration von RHEL-Linux-Servern und NICE-Engage-Systemen.",
-                "Leitung kritischer Incident- und Change-Calls auf Englisch in enger Zusammenarbeit mit globalen Teams in LATAM und Nordamerika.",
-                "Administration relationaler Microsoft-SQL-Server-Datenbanken sowie Erstellung operativer Skripte in Bash, Python und Grundlagen Java.",
+                "P1/P2-Incident-Leitung & RCA: Technischer Hauptansprechpartner auf Englisch für kritische P1/P2-Voice-Incidents in LATAM und Nordamerika — Lösung von Carrier-Ausfällen, Routing-Fehlern, NICE-Engage-Aufzeichnungsstörungen und Post-Patch-Linux/Tomcat-Ausfällen inkl. Erstellung von RCA- und AIR-Berichten.",
+                "IVR-Modernisierung & CTI/UUI-Integration: Migration von Legacy-Vektor-Flows auf Avaya Experience Portal (Orchestration Designer) für große Kunden aus Gesundheitswesen, Versicherung und Konsumgütern — inkl. UUI-Datenübergabe an die CTI-Bar, Self-Service-Registrierung ohne Agenten und SQL-Server-Call-Tracking.",
+                "CSAT & Voice-to-AI-Automatisierung: Entwicklung von Post-Call-CSAT-IVR-Flows mit SQL-Server-Speicherung und Erfassung von Sprachfeedback auf Linux, kombiniert mit Python-Skripten zum automatischen Audiotransfer für KI-basierte Sprachanalysen.",
+                "Oracle SBC & SIP-Engineering: End-to-End-SIP-Troubleshooting und Log-Analyse auf Oracle SBC und Avaya Session Manager, Eingrenzung von Carrier- vs. internen Störungen, Carrier-Eskalation sowie Einrichtung neuer SIP-Trunks im Session Manager.",
+                "RHEL Linux, Apache Tomcat & Security-Patching: Betrieb von Red Hat Enterprise Linux (RHEL) und Apache-Tomcat-Applikationsservern für Avaya Experience Portal in enger Abstimmung mit der Informationssicherheit zur Behebung von Schwachstellen und Einspielung von Security-Patches.",
+                "Technisches Mentoring & Dokumentation: Einarbeitung und Unterstützung von Teamkollegen im Troubleshooting von Avaya CM, Session Manager und NICE Engage sowie Pflege von Kundenarchitekturen und Betriebs-Runbooks.",
               ],
             },
             {

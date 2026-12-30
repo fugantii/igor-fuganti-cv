@@ -293,10 +293,14 @@ export function ExecutiveLanding({ hasProfilePhoto }: ExecutiveLandingProps) {
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 print:grid-cols-2">
-            {content.sections.projects.items.map((project) => (
+            {content.sections.projects.items.map((project, index) => (
               <article
                 key={project.title}
-                className="flex break-inside-avoid flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-xs print:p-4 print:shadow-none"
+                className={`flex break-inside-avoid flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-xs print:p-4 print:shadow-none ${
+                  index === 0 && content.sections.projects.items.length % 2 === 1
+                    ? "md:col-span-2 print:col-span-2"
+                    : ""
+                }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
