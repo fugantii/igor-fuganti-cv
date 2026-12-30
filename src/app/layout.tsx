@@ -17,7 +17,7 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : process.env.VERCEL_URL
     ? `https://${process.env.VERCEL_URL}`
-    : "https://igor-fuganti-cv.vercel.app";
+    : "https://igor-fuganti.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

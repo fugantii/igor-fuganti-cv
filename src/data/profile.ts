@@ -72,6 +72,9 @@ export interface ProfileContent {
   nav: {
     items: NavItem[];
     downloadCv: string;
+    primaryNavLabel: string;
+    mobileNavLabel: string;
+    languageSwitcherLabel: string;
   };
   hero: {
     badge: string;
@@ -85,7 +88,10 @@ export interface ProfileContent {
     copyEmail: string;
     copiedEmail: string;
     locationLabel: string;
+    printEmailLabel: string;
+    printLinkedinLabel: string;
   };
+  metricsLabel: string;
   metrics: KeyMetric[];
   sections: {
     coreStack: {
@@ -132,21 +138,24 @@ export interface ProfileContent {
     availabilityBadge: string;
     emailButton: string;
     linkedinButton: string;
-    phoneButton: string;
     downloadCvButton: string;
     privacyNote: string;
     copyright: string;
   };
 }
 
+const EMAIL_USER = "fugantii";
+const EMAIL_DOMAIN = "gmail.com";
+const COPYRIGHT_YEAR = Math.max(2027, new Date().getFullYear());
+
+export function getContactEmail(): string {
+  return `${EMAIL_USER}@${EMAIL_DOMAIN}`;
+}
+
 export const CONTACT_INFO = {
   name: "Igor Fuganti",
-  email: "fugantii@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/igor-fuganti",
   linkedinDisplay: "linkedin.com/in/igor-fuganti",
-  phoneDisplay: "+55 11 98613-5888",
-  phoneHref: "tel:+5511986135888",
-  whatsappHref: "https://wa.me/5511986135888",
   cvPath: "/cv/lebenslauf_igor_fuganti.pdf",
   photoPath: "/images/profile.jpg",
 } as const;
@@ -164,6 +173,9 @@ export const profileData: Record<Locale, ProfileContent> = {
         { id: "education", label: "Education" },
       ],
       downloadCv: "Download CV",
+      primaryNavLabel: "Primary navigation",
+      mobileNavLabel: "Mobile section navigation",
+      languageSwitcherLabel: "Language switcher",
     },
     hero: {
       badge:
@@ -181,7 +193,10 @@ export const profileData: Record<Locale, ProfileContent> = {
       copyEmail: "Copy email",
       copiedEmail: "Copied!",
       locationLabel: "Target Location: Essen, North Rhine-Westphalia, Germany",
+      printEmailLabel: "Email:",
+      printLinkedinLabel: "LinkedIn:",
     },
+    metricsLabel: "Key Highlights",
     metrics: [
       {
         value: "23+ Years",
@@ -457,15 +472,14 @@ export const profileData: Record<Locale, ProfileContent> = {
     footer: {
       heading: "Ready for Voice & Contact Center Roles in Germany (Spring 2027)",
       subtext:
-        "Open to on-site/hybrid roles in NRW (Essen, Düsseldorf, Dortmund, Bochum, Cologne) and remote roles across Germany starting April/May 2027.",
+        "Open to permanent on-site/hybrid roles in NRW (Essen, Düsseldorf, Dortmund, Bochum, Cologne) and remote roles across Germany starting April/May 2027.",
       availabilityBadge: "German / EU Citizen • No Visa Sponsorship Needed",
-      emailButton: "fugantii@gmail.com",
+      emailButton: "Email Me",
       linkedinButton: "LinkedIn Profile",
-      phoneButton: "+55 11 98613-5888",
       downloadCvButton: "Download CV (PDF)",
       privacyNote:
         "Static executive profile — zero tracking cookies, zero analytics beacons.",
-      copyright: `© ${new Date().getFullYear()} Igor Fuganti. All rights reserved.`,
+      copyright: `© ${COPYRIGHT_YEAR} Igor Fuganti. All rights reserved.`,
     },
   },
   de: {
@@ -480,6 +494,9 @@ export const profileData: Record<Locale, ProfileContent> = {
         { id: "education", label: "Ausbildung" },
       ],
       downloadCv: "Lebenslauf",
+      primaryNavLabel: "Hauptnavigation",
+      mobileNavLabel: "Mobile Bereichsnavigation",
+      languageSwitcherLabel: "Sprachauswahl",
     },
     hero: {
       badge:
@@ -497,7 +514,10 @@ export const profileData: Record<Locale, ProfileContent> = {
       copyEmail: "E-Mail kopieren",
       copiedEmail: "Kopiert!",
       locationLabel: "Zielstandort: Essen, Nordrhein-Westfalen, Deutschland",
+      printEmailLabel: "E-Mail:",
+      printLinkedinLabel: "LinkedIn:",
     },
+    metricsLabel: "Wichtige Kennzahlen",
     metrics: [
       {
         value: "23+ Jahre",
@@ -558,8 +578,8 @@ export const profileData: Record<Locale, ProfileContent> = {
               "Red Hat Enterprise Linux (RHEL)",
               "Microsoft SQL Server (Admin & Relationale Modellierung)",
               "Grundlagen Java",
-              "Bash Operational Scripting",
-              "Python Operational Scripting",
+              "Operatives Bash-Scripting",
+              "Operatives Python-Scripting",
             ],
           },
           {
@@ -586,7 +606,7 @@ export const profileData: Record<Locale, ProfileContent> = {
             impact: "Umsetzung in 2 Wochen",
             summary:
               "Leitung der schnellen Umstellung von 1.100 Contact-Center-Agents an zwei Großstandorten (Cenesp & Barra Funda) auf Remote-Telefonie innerhalb von zwei Wochen unter Einhaltung strenger SLAs.",
-            tags: ["Avaya-Telefonie", "Remote-Architektur", "Rapid Cutover"],
+            tags: ["Avaya-Telefonie", "Remote-Architektur", "Schnelle Umstellung"],
           },
           {
             title: "Virtualisierung & Zentralisierung der Avaya-Telefonie",
@@ -772,17 +792,16 @@ export const profileData: Record<Locale, ProfileContent> = {
     },
     footer: {
       heading:
-        "Verfügbar für Voice- & Contact-Center-Positionen in Deutschland (Frühjahr 2027)",
+        "Verfügbar für Festanstellungen im Bereich Voice & Contact Center in Deutschland (Frühjahr 2027)",
       subtext:
-        "Offen für Positionen vor Ort oder hybrid in NRW (Essen, Düsseldorf, Dortmund, Bochum, Köln) sowie Remote-Rollen deutschlandweit ab April/Mai 2027.",
+        "Offen für unbefristete Festanstellungen vor Ort oder hybrid in NRW (Essen, Düsseldorf, Dortmund, Bochum, Köln) sowie Remote-Rollen deutschlandweit ab April/Mai 2027.",
       availabilityBadge: "Deutscher / EU-Bürger • Kein Visum erforderlich",
-      emailButton: "fugantii@gmail.com",
+      emailButton: "E-Mail senden",
       linkedinButton: "LinkedIn-Profil",
-      phoneButton: "+55 11 98613-5888",
       downloadCvButton: "Lebenslauf (PDF)",
       privacyNote:
         "Statisches Executive-Profil — keine Tracking-Cookies, keine Analyse-Skripte.",
-      copyright: `© ${new Date().getFullYear()} Igor Fuganti. Alle Rechte vorbehalten.`,
+      copyright: `© ${COPYRIGHT_YEAR} Igor Fuganti. Alle Rechte vorbehalten.`,
     },
   },
 };

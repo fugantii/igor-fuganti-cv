@@ -8,6 +8,11 @@ interface NavbarProps {
   onLocaleChange: (locale: Locale) => void;
   navItems: NavItem[];
   downloadLabel: string;
+  labels: {
+    primaryNav: string;
+    mobileNav: string;
+    languageSwitcher: string;
+  };
 }
 
 export function Navbar({
@@ -15,6 +20,7 @@ export function Navbar({
   onLocaleChange,
   navItems,
   downloadLabel,
+  labels,
 }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm print:hidden">
@@ -30,7 +36,7 @@ export function Navbar({
         </a>
 
         <nav
-          aria-label="Primary navigation"
+          aria-label={labels.primaryNav}
           className="hidden items-center gap-6 md:flex"
         >
           {navItems.map((item) => (
@@ -47,7 +53,7 @@ export function Navbar({
         <div className="flex items-center gap-2.5">
           <div
             role="group"
-            aria-label="Language switcher"
+            aria-label={labels.languageSwitcher}
             className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold"
           >
             <button
@@ -89,7 +95,7 @@ export function Navbar({
 
       {/* Compact mobile section jump bar */}
       <nav
-        aria-label="Mobile section navigation"
+        aria-label={labels.mobileNav}
         className="flex items-center gap-4 overflow-x-auto border-t border-slate-100 px-4 py-2 text-xs font-medium text-[#475569] md:hidden"
       >
         {navItems.map((item) => (

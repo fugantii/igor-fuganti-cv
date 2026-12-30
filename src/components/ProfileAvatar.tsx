@@ -27,7 +27,7 @@ export function ProfileAvatar({ hasProfilePhoto }: ProfileAvatarProps) {
       ) : (
         <div
           className="flex h-full w-full select-none flex-col items-center justify-center bg-[#0F2A4A] text-white"
-          aria-label="Igor Fuganti monogram"
+          aria-label={CONTACT_INFO.name}
         >
           <span className="text-3xl font-bold tracking-wider sm:text-4xl">
             IF

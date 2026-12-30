@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   Briefcase,
   Building2,
@@ -16,13 +16,17 @@ import {
   Layers,
   Mail,
   MapPin,
-  Phone,
   Quote,
   Radio,
   Server,
   ShieldCheck,
 } from "lucide-react";
-import { CONTACT_INFO, profileData, type Locale } from "@/data/profile";
+import {
+  CONTACT_INFO,
+  getContactEmail,
+  profileData,
+  type Locale,
+} from "@/data/profile";
 import { recommendations } from "@/data/recommendations";
 import { Navbar } from "./Navbar";
 import { ProfileAvatar } from "./ProfileAvatar";
@@ -32,25 +36,36 @@ interface ExecutiveLandingProps {
 }
 
 const stackIcons = [Layers, Radio, Database, Server];
+const emptySubscribe = () => () => {};
 
 export function ExecutiveLanding({ hasProfilePhoto }: ExecutiveLandingProps) {
   const [locale, setLocale] = useState<Locale>("en");
   const [copied, setCopied] = useState(false);
   const [showEarlyCareer, setShowEarlyCareer] = useState(false);
+  const clientEmail = useSyncExternalStore(
+    emptySubscribe,
+    () => getContactEmail(),
+    () => null
+  );
 
   const content = profileData[locale];
 
   useEffect(() => {
     document.documentElement.lang = locale;
-  }, [locale]);
+    document.title = content.metaTitle;
+  }, [locale, content.metaTitle]);
+
+  function handleOpenEmail() {
+    window.location.href = `mailto:${getContactEmail()}`;
+  }
 
   async function handleCopyEmail() {
+    const email = getContactEmail();
     try {
-      await navigator.clipboard.writeText(CONTACT_INFO.email);
+      await navigator.clipboard.writeText(email);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Clipboard API fallback not needed when mailto link is directly beside it
       setCopied(false);
     }
   }
@@ -62,6 +77,11 @@ export function ExecutiveLanding({ hasProfilePhoto }: ExecutiveLandingProps) {
         onLocaleChange={setLocale}
         navItems={content.nav.items}
         downloadLabel={content.nav.downloadCv}
+        labels={{
+          primaryNav: content.nav.primaryNavLabel,
+          mobileNav: content.nav.mobileNavLabel,
+          languageSwitcher: content.nav.languageSwitcherLabel,
+        }}
       />
 
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 print:py-4">
@@ -128,16 +148,17 @@ export function ExecutiveLanding({ hasProfilePhoto }: ExecutiveLandingProps) {
                 </a>
 
                 <div className="inline-flex items-center rounded-lg border border-slate-300 bg-white">
-                  <a
-                    href={`mailto:${CONTACT_INFO.email}`}
-                    className="inline-flex items-center gap-2 rounded-l-lg px-4 py-2.5 text-sm font-semibold text-[#1E293B] transition-colors hover:bg-slate-50"
+                  <button
+                    type="button"
+                    onClick={handleOpenEmail}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-l-lg px-4 py-2.5 text-sm font-semibold text-[#1E293B] transition-colors hover:bg-slate-50"
                   >
                     <Mail
                       className="h-4 w-4 shrink-0 text-[#0F2A4A]"
                       aria-hidden="true"
                     />
                     <span>{content.hero.emailMe}</span>
-                  </a>
+                  </button>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
@@ -159,7 +180,7 @@ export function ExecutiveLanding({ hasProfilePhoto }: ExecutiveLandingProps) {
                       <>
                         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         <span className="sr-only sm:not-sr-only">
-                          {CONTACT_INFO.email}
+                          {clientEmail ?? content.hero.copyEmail}
                         </span>
                       </>
                     )}
@@ -168,10 +189,16 @@ export function ExecutiveLanding({ hasProfilePhoto }: ExecutiveLandingProps) {
               </div>
 
               {/* Print-only direct contact row */}
-              <div className="mt-4 hidden flex-wrap gap-x-6 gap-y-1 text-xs text-[#475569] print:flex">
-                <span>Email: {CONTACT_INFO.email}</span>
-                <span>Phone: {CONTACT_INFO.phoneDisplay}</span>
-                <span>LinkedIn: {CONTACT_INFO.linkedinDisplay}</span>
+              <div className="mt-4 hidden text-xs text-[#475569] print:block">
+                {clientEmail && (
+                  <span className="mr-6 inline-block">
+                    {content.hero.printEmailLabel} {clientEmail}
+                  </span>
+                )}
+                <span className="inline-block">
+                  {content.hero.printLinkedinLabel}{" "}
+                  {CONTACT_INFO.linkedinDisplay}
+                </span>
               </div>
             </div>
 
@@ -183,7 +210,7 @@ export function ExecutiveLanding({ hasProfilePhoto }: ExecutiveLandingProps) {
 
         {/* 2. Key Figures Strip */}
         <section
-          aria-label="Key Highlights"
+          aria-label={content.metricsLabel}
           className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-4"
         >
           {content.metrics.map((metric) => (
@@ -623,16 +650,17 @@ export function ExecutiveLanding({ hasProfilePhoto }: ExecutiveLandingProps) {
             </div>
 
             <div className="flex flex-wrap gap-2.5 print:hidden">
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#1E293B] transition-colors hover:border-[#0F2A4A] hover:bg-slate-50 sm:text-sm"
+              <button
+                type="button"
+                onClick={handleOpenEmail}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#1E293B] transition-colors hover:border-[#0F2A4A] hover:bg-slate-50 sm:text-sm"
               >
                 <Mail
                   className="h-4 w-4 shrink-0 text-[#0F2A4A]"
                   aria-hidden="true"
                 />
-                <span>{content.footer.emailButton}</span>
-              </a>
+                <span>{clientEmail ?? content.footer.emailButton}</span>
+              </button>
 
               <a
                 href={CONTACT_INFO.linkedinUrl}
@@ -643,23 +671,6 @@ export function ExecutiveLanding({ hasProfilePhoto }: ExecutiveLandingProps) {
                 <span>{content.footer.linkedinButton}</span>
                 <ExternalLink
                   className="h-3.5 w-3.5 shrink-0 text-[#475569]"
-                  aria-hidden="true"
-                />
-              </a>
-
-              <a
-                href={CONTACT_INFO.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#1E293B] transition-colors hover:border-[#0F2A4A] hover:bg-slate-50 sm:text-sm"
-              >
-                <Phone
-                  className="h-4 w-4 shrink-0 text-[#0F2A4A]"
-                  aria-hidden="true"
-                />
-                <span>{content.footer.phoneButton}</span>
-                <ExternalLink
-                  className="h-3 w-3 shrink-0 text-[#475569]"
                   aria-hidden="true"
                 />
               </a>
